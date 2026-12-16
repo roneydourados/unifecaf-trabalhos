@@ -126,3 +126,12 @@ export async function verifyGoogleLogin(idToken: string, state: string): Promise
     picture: typeof payload.picture === "string" ? payload.picture : undefined,
   };
 }
+
+/**
+ * URL pública para redirecionamentos. Atrás de um proxy reverso (Easypanel/Docker),
+ * request.url aponta para o endereço interno do container (ex.: http://0.0.0.0:80),
+ * por isso a origem vem sempre de APP_URL (padrão: http://localhost:3000).
+ */
+export function appUrl(path: string) {
+  return new URL(path, process.env.APP_URL || "http://localhost:3000");
+}

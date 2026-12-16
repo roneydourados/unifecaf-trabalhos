@@ -9,9 +9,9 @@ if [ -z "$GEMINI_API_KEY" ]; then
   echo "AVISO: GEMINI_API_KEY não definida. Configure-a nas variáveis de ambiente do serviço." >&2
 fi
 
-for var in OAUTH_GOOGLE_CLIENT_ID OAUTH_GOOGLE_REDIRECT_URL JWT_SECRET; do
+for var in APP_URL OAUTH_GOOGLE_CLIENT_ID OAUTH_GOOGLE_REDIRECT_URL JWT_SECRET; do
   if [ -z "$(printenv "$var")" ]; then
-    echo "AVISO: $var não definida. O login com Google não vai funcionar." >&2
+    echo "AVISO: $var não definida. O login com Google pode não funcionar." >&2
   fi
 done
 

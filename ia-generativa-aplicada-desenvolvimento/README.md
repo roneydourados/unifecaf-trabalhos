@@ -118,6 +118,7 @@ Acesse **http://localhost:3000** e entre com sua conta Google. Na primeira pergu
 | `GEMINI_MODEL` | `gemini-3.1-flash-lite` | Modelo principal |
 | `GEMINI_FALLBACK_MODELS` | `gemini-3.5-flash-lite,gemini-3.6-flash,gemini-3.5-flash` | Modelos de reserva, em ordem |
 | `GEMINI_TIMEOUT_MS` | `15000` | Tempo máximo esperando o primeiro texto de um modelo antes de tentar o próximo |
+| `APP_URL` | `http://localhost:3000` | URL pública da aplicação, usada nos redirecionamentos após login e logout (em produção, ex.: `https://seu-dominio`) |
 | `OAUTH_GOOGLE_CLIENT_ID` | – | Client ID do OAuth do Google (obrigatória) |
 | `OAUTH_GOOGLE_REDIRECT_URL` | – | URL de retorno do login, exatamente a cadastrada no Google Cloud: `<origem>/auth/callback/google` |
 | `JWT_SECRET` | – | Segredo que assina o JWT da sessão (obrigatória; use um valor longo e aleatório) |
@@ -144,7 +145,7 @@ docker build -t galeai .
 docker run -p 3000:80 -e GEMINI_API_KEY=sua_chave -v galeai-data:/app/data galeai
 ```
 
-No **Easypanel**: crie um serviço *App* a partir do repositório (Build: *Dockerfile*), cadastre as variáveis `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_FALLBACK_MODELS`, `OAUTH_GOOGLE_CLIENT_ID`, `OAUTH_GOOGLE_REDIRECT_URL` (com o domínio público, ex.: `https://seu-dominio/auth/callback/google`, também cadastrado no Google Cloud) e `JWT_SECRET` em *Environment*, adicione um *Volume* montado em `/app/data` (onde fica o `galeai.db`) e aponte o domínio para a porta `80`.
+No **Easypanel**: crie um serviço *App* a partir do repositório (Build: *Dockerfile*), cadastre as variáveis `APP_URL` (ex.: `https://seu-dominio`), `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_FALLBACK_MODELS`, `OAUTH_GOOGLE_CLIENT_ID`, `OAUTH_GOOGLE_REDIRECT_URL` (com o domínio público, ex.: `https://seu-dominio/auth/callback/google`, também cadastrado no Google Cloud) e `JWT_SECRET` em *Environment*, adicione um *Volume* montado em `/app/data` (onde fica o `galeai.db`) e aponte o domínio para a porta `80`.
 
 **Link da aplicação:** _(adicione aqui o link após publicar)_
 
