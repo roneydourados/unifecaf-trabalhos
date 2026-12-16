@@ -147,7 +147,7 @@ docker run -p 3000:80 -e GEMINI_API_KEY=sua_chave -v galeai-data:/app/data galea
 
 No **Easypanel**: crie um serviço *App* a partir do repositório (Build: *Dockerfile*), cadastre as variáveis `APP_URL` (ex.: `https://seu-dominio`), `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_FALLBACK_MODELS`, `OAUTH_GOOGLE_CLIENT_ID`, `OAUTH_GOOGLE_REDIRECT_URL` (com o domínio público, ex.: `https://seu-dominio/auth/callback/google`, também cadastrado no Google Cloud) e `JWT_SECRET` em *Environment*, adicione um *Volume* montado em `/app/data` (onde fica o `galeai.db`) e aponte o domínio para a porta `80`.
 
-**Link da aplicação:** _(adicione aqui o link após publicar)_
+**Link de acesso para testes da aplicação:** https://applications-gale-ai.c3u8th.easypanel.host
 
 ## 🔐 Segurança e uso responsável
 
