@@ -70,7 +70,8 @@ function greeting() {
 }
 
 export function ChatView() {
-  const { activeId, setActiveId, newChatSignal, refreshConversations } = useShell();
+  const { user, activeId, setActiveId, newChatSignal, refreshConversations } = useShell();
+  const firstName = user?.name.split(" ")[0] ?? "";
   const [messages, setMessages] = useState<Message[]>([]);
   const [title, setTitle] = useState<string | null>(null);
   const [input, setInput] = useState("");
@@ -258,7 +259,12 @@ export function ChatView() {
             </span>
           </div>
           <h1 className="mb-2 text-center text-4xl font-extrabold tracking-tight text-fg sm:text-5xl">
-            {hello}, <span className="text-accent">Roney</span>
+            {hello}
+            {firstName && (
+              <>
+                , <span className="text-accent">{firstName}</span>
+              </>
+            )}
           </h1>
           <p className="mb-8 text-center text-sm text-muted sm:text-base">
             Pergunte sobre políticas, benefícios, TI e processos da empresa.

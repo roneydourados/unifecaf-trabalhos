@@ -5,6 +5,7 @@ import { Sidebar } from "./Sidebar";
 import { LogoMark, Wordmark } from "./Logo";
 import { Menu, SquarePen } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 export type ConversationItem = {
   id: string;
@@ -13,7 +14,15 @@ export type ConversationItem = {
   messageCount: number;
 };
 
+export type CurrentUser = {
+  name: string;
+  email: string;
+  picture: string | null;
+  expiresAt: number;
+};
+
 type ShellContext = {
+  user: CurrentUser | null;
   conversations: ConversationItem[];
   refreshConversations: () => Promise<void>;
   activeId: string | null;
@@ -37,6 +46,35 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [newChatSignal, setNewChatSignal] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
+
+  const [user, setUser] = useState<CurrentUser | null>(null);
+  const router = useRouter();
+
+  // Sessão: qualquer resposta 401 da API (JWT expirado ou inválido) leva de volta ao login
+  useEffect(() => {
+    const originalFetch = window.fetch;
+    window.fetch = async (...args) => {
+      const res = await originalFetch(...args);
+      if (res.status === 401) router.replace("/login?expirada=1");
+      return res;
+    };
+    return () => {
+      window.fetch = originalFetch;
+    };
+  }, [router]);
+
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    void fetch("/api/auth/me", { cache: "no-store" }).then(async (res) => {
+      if (!res.ok) return;
+      const me: CurrentUser = await res.json();
+      setUser(me);
+      // Quando as 24 horas do token acabam, o usuário é expulso para o login
+      const ms = Math.max(0, me.expiresAt - Date.now());
+      timer = setTimeout(() => router.replace("/login?expirada=1"), Math.min(ms, 2 ** 31 - 1));
+    });
+    return () => clearTimeout(timer);
+  }, [router]);
 
   const refreshConversations = useCallback(async () => {
     const res = await fetch("/api/conversations", { cache: "no-store" });
@@ -68,7 +106,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <Ctx.Provider
-      value={{ conversations, refreshConversations, activeId, setActiveId, newChatSignal, startNewChat }}
+      value={{ user, conversations, refreshConversations, activeId, setActiveId, newChatSignal, startNewChat }}
     >
       <div className="flex h-dvh overflow-hidden">
         {/* Fundo escuro do menu no celular */}

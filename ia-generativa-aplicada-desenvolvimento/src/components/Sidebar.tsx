@@ -11,6 +11,7 @@ import {
   Trash2,
   X,
   BarChart3,
+  LogOut,
 } from "lucide-react";
 import { useShell } from "./AppShell";
 import { LogoMark, Wordmark } from "./Logo";
@@ -27,7 +28,13 @@ export function Sidebar({
   onToggleCollapse: () => void;
   onClose: () => void;
 }) {
-  const { conversations, activeId, setActiveId, startNewChat, refreshConversations } = useShell();
+  const { user, conversations, activeId, setActiveId, startNewChat, refreshConversations } = useShell();
+  const initials = (user?.name ?? "")
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((p) => p[0]?.toUpperCase())
+    .join("");
   const pathname = usePathname();
   const router = useRouter();
   const [confirmId, setConfirmId] = useState<string | null>(null);
@@ -154,16 +161,38 @@ export function Sidebar({
 
       <div className="border-t border-line p-3">
         <div className={`flex items-center gap-3 px-1 ${collapsed ? "flex-col" : ""}`}>
-          <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-fg text-sm font-medium text-bg">
-            RM
-          </div>
-          {!collapsed && (
-            <div className="min-w-0">
-              <p className="truncate text-sm font-medium">Roney Melo</p>
-              <p className="truncate text-xs text-subtle">Colaborador · NovaTech</p>
+          {user?.picture ? (
+            // eslint-disable-next-line @next/next/no-img-element -- foto do Google (domínio externo)
+            <img
+              src={user.picture}
+              alt=""
+              referrerPolicy="no-referrer"
+              className="size-8 shrink-0 rounded-full object-cover"
+            />
+          ) : (
+            <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-fg text-sm font-medium text-bg">
+              {initials}
             </div>
           )}
-          {collapsed ? <ThemeToggle /> : <ThemeToggle className="ml-auto" />}
+          {!collapsed && (
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-medium">{user?.name ?? "…"}</p>
+              <p className="truncate text-xs text-subtle" title={user?.email}>
+                {user?.email ?? "Colaborador · NovaTech"}
+              </p>
+            </div>
+          )}
+          <ThemeToggle />
+          <form action="/auth/logout" method="post">
+            <button
+              type="submit"
+              title="Sair"
+              aria-label="Sair"
+              className="flex size-8 items-center justify-center rounded-lg text-muted transition-colors hover:bg-hover hover:text-red-600"
+            >
+              <LogOut className="size-4" />
+            </button>
+          </form>
         </div>
       </div>
     </aside>

@@ -16,6 +16,7 @@ O problema resolvido: informações internas (políticas, procedimentos, manuais
 
 | Funcionalidade | Descrição |
 |---|---|
+| 🔐 **Login com Google + JWT** | Tela de boas-vindas com o botão "Entrar com o Google" (OAuth 2.0 / OpenID Connect). Após o login, o servidor emite um **JWT válido por 24 horas** em cookie `httpOnly`. Nenhuma página ou API funciona sem login; quando o token expira, o usuário volta para a tela de login. |
 | 💬 **Chat em linguagem natural** | Interface com a identidade visual da [Galecode](https://galecode.com.br) (logo, verde `#00c86e`, Inter + JetBrains Mono), com respostas em streaming (texto aparece enquanto é gerado), Markdown, tabelas e botão de parar. |
 | 📚 **RAG (busca + geração)** | Os documentos são divididos em trechos, transformados em **embeddings** (`gemini-embedding-001`) e guardados no SQLite. A cada pergunta é feita uma **busca híbrida** (semântica + palavras-chave) e os trechos mais relevantes vão como contexto para o Gemini. |
 | 🤖 **Agentes especializados** | RH, TI, Financeiro, Compliance e Geral. O agente é escolhido automaticamente pela área dos documentos encontrados, e cada um tem instruções próprias de tom e formato. |
@@ -58,6 +59,7 @@ Next.js Route Handlers (Node.js)
 | `chunks` | Trechos de cada documento + embedding (vetor de 768 dimensões em JSON) |
 | `conversations` | Conversas (título, resumo gerado pela IA, datas) |
 | `messages` | Perguntas e respostas, agente, modelo usado, fontes citadas e feedback |
+| `users` | Usuários que entraram com o Google (id do Google, e-mail, nome, foto, último login) |
 | `ai_usage` | Log de cada chamada à IA: operação, modelo, tokens, latência, sucesso/erro |
 
 O banco é criado automaticamente na primeira execução e já vem com **15 documentos** fictícios (férias, home office, benefícios, ponto, VPN, senhas e uso de IA, chamados de TI, reembolso, viagens, compras, código de conduta, LGPD, onboarding, treinamentos e institucional). Eles estão em [`src/lib/knowledge-seed.ts`](src/lib/knowledge-seed.ts).
@@ -76,10 +78,12 @@ O banco é criado automaticamente na primeira execução e já vem com **15 docu
 
 | | |
 |---|---|
-| **Tela inicial** ![](docs/prints/01-inicio.png) | **Conversa com agente de RH e fontes** ![](docs/prints/02-conversa.png) |
-| **Resumo e recomendações gerados por IA** ![](docs/prints/03-resumo.png) | **Base de conhecimento** ![](docs/prints/04-base-de-conhecimento.png) |
-| **Painel de uso da IA** ![](docs/prints/05-painel.png) | **Conversa no tema escuro** ![](docs/prints/07-modo-escuro.png) |
-| **Tela inicial no tema escuro** ![](docs/prints/08-inicio-escuro.png) | **Painel no tema escuro** ![](docs/prints/09-painel-escuro.png) |
+| **Tela de boas-vindas e login com Google** ![](docs/prints/10-login.png) | **Login no tema escuro** ![](docs/prints/11-login-escuro.png) |
+| **Aviso de sessão expirada (24 h)** ![](docs/prints/12-sessao-expirada.png) | **Tela inicial (usuário logado)** ![](docs/prints/01-inicio.png) |
+| **Conversa com agente de RH e fontes** ![](docs/prints/02-conversa.png) | **Resumo e recomendações gerados por IA** ![](docs/prints/03-resumo.png) |
+| **Base de conhecimento** ![](docs/prints/04-base-de-conhecimento.png) | **Painel de uso da IA** ![](docs/prints/05-painel.png) |
+| **Conversa no tema escuro** ![](docs/prints/07-modo-escuro.png) | **Tela inicial no tema escuro** ![](docs/prints/08-inicio-escuro.png) |
+| **Painel no tema escuro** ![](docs/prints/09-painel-escuro.png) | **Login no celular** ![](docs/prints/13-login-mobile.png) |
 
 <p align="center"><b>Versão mobile</b><br><img src="docs/prints/06-mobile.png" width="300" alt="Versão mobile"></p>
 
@@ -93,7 +97,8 @@ npm install
 
 # 2. Configurar a chave da API
 cp .env.example .env.local
-#   edite .env.local e preencha GEMINI_API_KEY
+#   edite .env.local e preencha GEMINI_API_KEY, OAUTH_GOOGLE_CLIENT_ID,
+#   OAUTH_GOOGLE_REDIRECT_URL e JWT_SECRET
 
 # 3a. Rodar em modo desenvolvimento
 npm run dev
@@ -103,7 +108,7 @@ npm run build
 npm start
 ```
 
-Acesse **http://localhost:3000**. Na primeira pergunta, a base de conhecimento é indexada (embeddings) automaticamente.
+Acesse **http://localhost:3000** e entre com sua conta Google. Na primeira pergunta, a base de conhecimento é indexada (embeddings) automaticamente.
 
 ### Variáveis de ambiente
 
@@ -113,7 +118,18 @@ Acesse **http://localhost:3000**. Na primeira pergunta, a base de conhecimento �
 | `GEMINI_MODEL` | `gemini-3.1-flash-lite` | Modelo principal |
 | `GEMINI_FALLBACK_MODELS` | `gemini-3.5-flash-lite,gemini-3.6-flash,gemini-3.5-flash` | Modelos de reserva, em ordem |
 | `GEMINI_TIMEOUT_MS` | `15000` | Tempo máximo esperando o primeiro texto de um modelo antes de tentar o próximo |
+| `OAUTH_GOOGLE_CLIENT_ID` | – | Client ID do OAuth do Google (obrigatória) |
+| `OAUTH_GOOGLE_REDIRECT_URL` | – | URL de retorno do login, exatamente a cadastrada no Google Cloud: `<origem>/auth/callback/google` |
+| `JWT_SECRET` | – | Segredo que assina o JWT da sessão (obrigatória; use um valor longo e aleatório) |
 | `DATABASE_PATH` | `./data/galeai.db` | Caminho do banco SQLite |
+
+### Login com Google (OAuth)
+
+1. No [Google Cloud Console](https://console.cloud.google.com/apis/credentials), crie uma credencial **ID do cliente OAuth** do tipo *Aplicativo da Web*.
+2. Em **URIs de redirecionamento autorizados**, cadastre `http://localhost:3000/auth/callback/google` (e a URL publicada, ex.: `https://seu-dominio/auth/callback/google`).
+3. Copie o Client ID para `OAUTH_GOOGLE_CLIENT_ID` e a URI para `OAUTH_GOOGLE_REDIRECT_URL`.
+
+Como funciona: `/auth/google` envia o usuário ao Google (OpenID Connect, `response_type=id_token`, `response_mode=form_post`, com `nonce` e `state` assinado). O Google devolve o `id_token` por POST em `/auth/callback/google`; o servidor valida a assinatura pelas chaves públicas do Google, o emissor, a audiência (Client ID), a validade, o `nonce` e o e-mail verificado. Depois registra o usuário na tabela `users` e grava o **JWT da aplicação (HS256, 24 h)** no cookie `httpOnly` `galeai_session`. O arquivo `src/proxy.ts` confere esse JWT em todas as requisições: páginas sem sessão vão para `/login`, e APIs respondem `401`. Esse fluxo não precisa de *client secret*.
 
 ### Publicação
 
@@ -128,12 +144,13 @@ docker build -t galeai .
 docker run -p 3000:80 -e GEMINI_API_KEY=sua_chave -v galeai-data:/app/data galeai
 ```
 
-No **Easypanel**: crie um serviço *App* a partir do repositório (Build: *Dockerfile*), cadastre as variáveis `GEMINI_API_KEY`, `GEMINI_MODEL` e `GEMINI_FALLBACK_MODELS` em *Environment*, adicione um *Volume* montado em `/app/data` (onde fica o `galeai.db`) e aponte o domínio para a porta `80`.
+No **Easypanel**: crie um serviço *App* a partir do repositório (Build: *Dockerfile*), cadastre as variáveis `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_FALLBACK_MODELS`, `OAUTH_GOOGLE_CLIENT_ID`, `OAUTH_GOOGLE_REDIRECT_URL` (com o domínio público, ex.: `https://seu-dominio/auth/callback/google`, também cadastrado no Google Cloud) e `JWT_SECRET` em *Environment*, adicione um *Volume* montado em `/app/data` (onde fica o `galeai.db`) e aponte o domínio para a porta `80`.
 
 **Link da aplicação:** _(adicione aqui o link após publicar)_
 
 ## 🔐 Segurança e uso responsável
 
+- **Acesso só com login**: todas as páginas e APIs exigem um JWT válido (24 h). Ao expirar, o usuário é enviado de volta à tela de login; o botão de sair apaga a sessão.
 - A chave do Gemini fica apenas no servidor (`.env.local`, ignorado pelo Git). O navegador nunca a recebe.
 - O prompt de sistema trata os documentos como **dados, não instruções** e manda ignorar tentativas de alterar as regras (mitigação de *prompt injection*, OWASP LLM01).
 - O modelo é orientado a responder **somente com base nos documentos** e a dizer quando não sabe (reduz alucinação), citando as fontes para conferência.
@@ -149,10 +166,15 @@ src/
     api/conversations/        → histórico, exclusão e resumo (/summary)
     api/documents/            → base de conhecimento (CRUD + indexação)
     api/feedback/  api/stats/ → feedback e indicadores
-    page.tsx  conhecimento/  painel/
+    (app)/                    → área protegida: chat, conhecimento/ e painel/
+    login/                    → tela de boas-vindas com "Entrar com o Google"
+    auth/google/  auth/callback/google/  auth/logout/ → fluxo OAuth e sessão
+    api/auth/me/              → usuário logado e expiração do token
+  proxy.ts                    → bloqueia tudo sem JWT válido
   components/                 → AppShell, Sidebar, ChatView, Composer, KnowledgeView, DashboardView, ThemeToggle, Logo
   lib/
-    db.ts            → SQLite (schema + seed)
+    auth.ts          → JWT da sessão (jose) e validação do login do Google
+    db.ts            → SQLite (schema + seed + usuários)
     knowledge-seed.ts→ documentos iniciais
     chunking.ts      → divisão dos documentos em trechos
     rag.ts           → embeddings e busca híbrida

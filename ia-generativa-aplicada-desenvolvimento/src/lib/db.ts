@@ -61,6 +61,16 @@ function createDb() {
     );
     CREATE INDEX IF NOT EXISTS idx_messages_conversation ON messages(conversation_id);
 
+    CREATE TABLE IF NOT EXISTS users (
+      id            INTEGER PRIMARY KEY AUTOINCREMENT,
+      google_sub    TEXT NOT NULL UNIQUE,
+      email         TEXT NOT NULL,
+      name          TEXT NOT NULL,
+      picture       TEXT,
+      created_at    TEXT NOT NULL DEFAULT (datetime('now')),
+      last_login_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
     CREATE TABLE IF NOT EXISTS ai_usage (
       id            INTEGER PRIMARY KEY AUTOINCREMENT,
       operation     TEXT NOT NULL,   -- chat | summary | embedding
@@ -134,4 +144,16 @@ export function logUsage(entry: {
       entry.success === false ? 0 : 1,
       entry.error ?? null,
     );
+}
+
+/** Registra (ou atualiza) o usuário que fez login com o Google */
+export function upsertUser(user: { sub: string; email: string; name: string; picture?: string }) {
+  getDb()
+    .prepare(
+      `INSERT INTO users (google_sub, email, name, picture) VALUES (?, ?, ?, ?)
+       ON CONFLICT(google_sub) DO UPDATE SET
+         email = excluded.email, name = excluded.name, picture = excluded.picture,
+         last_login_at = datetime('now')`
+    )
+    .run(user.sub, user.email, user.name, user.picture ?? null);
 }

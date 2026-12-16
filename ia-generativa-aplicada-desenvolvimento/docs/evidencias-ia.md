@@ -26,6 +26,8 @@ Boas práticas aplicadas no prompt: objetivo claro, restrições técnicas expl�
 | 10 | Documentação | Escreveu o README, este registro e a parte teórica do trabalho. |
 | 11 | Troca de modelo | A pedido do aluno, mediu a disponibilidade de 11 modelos Gemini (3 chamadas cada) e trocou o principal para o `gemini-3.1-flash-lite`, mais barato por token e que respondeu todas as chamadas em 1 a 3 s, enquanto o `gemini-4-hydrogen` seguia com erro de alta demanda. |
 | 12 | Nova identidade visual | Abriu o site galecode.com.br no navegador, extraiu a logo (SVG), as cores (`#00c86e`, azul-marinho, neutros) e as fontes (Inter e JetBrains Mono) e aplicou na aplicação, renomeada para **GaleAI**, com botão de tema claro/escuro. |
+| 13 | Docker | Criou o `Dockerfile` (Next.js `standalone`, Node Alpine, porta 80, volume `/app/data` para o SQLite) a partir de um modelo do aluno, para publicar no Easypanel. |
+| 14 | Login com Google | Leu o guia de `proxy.ts` do Next.js 16 e implementou login com Google (OpenID Connect, sem *client secret*), JWT de 24 h em cookie `httpOnly`, bloqueio de todas as rotas sem sessão e tela de boas-vindas. Testou com `curl` os redirecionamentos, o `401` das APIs, token adulterado e token expirado. |
 
 ## 3. Gerenciamento de contexto
 
