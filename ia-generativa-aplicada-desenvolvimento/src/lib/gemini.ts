@@ -11,7 +11,7 @@ import { logUsage } from "./db";
 const API_BASE = "https://generativelanguage.googleapis.com/v1beta";
 const EMBEDDING_MODEL = process.env.GEMINI_EMBEDDING_MODEL ?? "gemini-embedding-001";
 const EMBEDDING_DIMENSIONS = 768;
-const FIRST_BYTE_TIMEOUT_MS = Number(process.env.GEMINI_TIMEOUT_MS ?? 20000);
+const FIRST_BYTE_TIMEOUT_MS = Number(process.env.GEMINI_TIMEOUT_MS ?? 15000);
 
 export type ChatTurn = { role: "user" | "assistant"; content: string };
 
@@ -22,9 +22,9 @@ function apiKey() {
 }
 
 export function modelChain(): string[] {
-  const primary = process.env.GEMINI_MODEL ?? "gemini-4-hydrogen";
+  const primary = process.env.GEMINI_MODEL ?? "gemini-3.1-flash-lite";
   const fallbacks = (
-    process.env.GEMINI_FALLBACK_MODELS ?? "gemini-3.5-flash-lite,gemini-3.5-flash,gemini-3.6-flash"
+    process.env.GEMINI_FALLBACK_MODELS ?? "gemini-3.5-flash-lite,gemini-3.6-flash,gemini-3.5-flash"
   )
     .split(",")
     .map((m) => m.trim())

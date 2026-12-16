@@ -13,7 +13,8 @@ import {
   BarChart3,
 } from "lucide-react";
 import { useShell } from "./AppShell";
-import { LogoMark } from "./Logo";
+import { LogoMark, Wordmark } from "./Logo";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function Sidebar({
   mobileOpen,
@@ -55,7 +56,7 @@ export function Sidebar({
       onClick={onClose}
       title={label}
       className={`flex items-center gap-3 rounded-lg px-2.5 py-2 text-sm transition-colors ${
-        pathname === href ? "bg-hover font-medium text-fg" : "text-muted hover:bg-hover hover:text-fg"
+        pathname === href ? "bg-hover font-medium text-accent-text" : "text-muted hover:bg-hover hover:text-fg"
       }`}
     >
       <Icon className="size-4 shrink-0" />
@@ -72,9 +73,9 @@ export function Sidebar({
       <div className="flex items-center justify-between px-3 pt-3 pb-2">
         {!collapsed && (
           <Link href="/" onClick={newChat} className="flex items-center gap-2 px-1.5">
-            <LogoMark className="size-6 text-accent" />
-            <span className="font-serif text-xl tracking-tight">Copiloto</span>
-            <span className="rounded-md border border-line px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-muted">
+            <LogoMark className="size-8" />
+            <Wordmark />
+            <span className="rounded-md border border-line px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-muted">
               NovaTech
             </span>
           </Link>
@@ -97,7 +98,7 @@ export function Sidebar({
           title="Nova conversa"
           className="group flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-sm font-medium text-fg hover:bg-hover"
         >
-          <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-accent text-white transition-transform group-hover:scale-105">
+          <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-accent text-[#04130b] transition-transform group-hover:scale-105">
             <Plus className="size-4" />
           </span>
           {!collapsed && "Nova conversa"}
@@ -152,7 +153,7 @@ export function Sidebar({
       {collapsed && <div className="flex-1" />}
 
       <div className="border-t border-line p-3">
-        <div className="flex items-center gap-3 px-1">
+        <div className={`flex items-center gap-3 px-1 ${collapsed ? "flex-col" : ""}`}>
           <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-fg text-sm font-medium text-bg">
             RM
           </div>
@@ -162,6 +163,7 @@ export function Sidebar({
               <p className="truncate text-xs text-subtle">Colaborador · NovaTech</p>
             </div>
           )}
+          {collapsed ? <ThemeToggle /> : <ThemeToggle className="ml-auto" />}
         </div>
       </div>
     </aside>

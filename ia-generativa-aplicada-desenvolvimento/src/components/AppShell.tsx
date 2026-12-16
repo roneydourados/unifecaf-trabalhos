@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { Sidebar } from "./Sidebar";
-import { LogoMark } from "./Logo";
+import { LogoMark, Wordmark } from "./Logo";
 import { Menu, SquarePen } from "lucide-react";
 import Link from "next/link";
 
@@ -95,8 +95,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             >
               <Menu className="size-5" />
             </button>
-            <div className="flex items-center gap-2 font-serif text-lg">
-              <LogoMark className="size-5 text-accent" /> Copiloto
+            <div className="flex items-center gap-2">
+              <LogoMark className="size-7" /> <Wordmark className="text-lg" />
             </div>
             <Link
               href="/"

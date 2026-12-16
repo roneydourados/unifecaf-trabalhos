@@ -36,7 +36,7 @@ export function Composer({
         e.preventDefault();
         if (!busy && value.trim()) onSubmit();
       }}
-      className="rounded-2xl border border-line bg-surface p-2.5 shadow-[0_2px_12px_rgba(0,0,0,0.04)] transition-shadow focus-within:shadow-[0_4px_20px_rgba(0,0,0,0.08)] focus-within:border-subtle/60"
+      className="rounded-2xl border border-line bg-surface p-2.5 shadow-[0_2px_12px_rgba(0,0,0,0.04)] transition-shadow focus-within:shadow-[0_4px_20px_rgba(0,0,0,0.08)] focus-within:border-accent/60 focus-within:ring-2 focus-within:ring-accent/15"
     >
       <textarea
         ref={ref}
@@ -57,7 +57,7 @@ export function Composer({
       />
       <div className="mt-1 flex items-center justify-between gap-2 pl-2">
         <span className="truncate text-xs text-subtle">
-          Gemini + base de conhecimento interna · Enter envia, Shift+Enter quebra linha
+          GaleAI · Gemini + base de conhecimento · Enter envia
         </span>
         {busy ? (
           <button
@@ -72,7 +72,7 @@ export function Composer({
           <button
             type="submit"
             disabled={!value.trim()}
-            className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-accent text-white transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-accent text-[#04130b] transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-40"
             aria-label="Enviar pergunta"
           >
             <ArrowUp className="size-4" strokeWidth={2.5} />

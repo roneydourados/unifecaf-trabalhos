@@ -13,7 +13,7 @@ export async function POST(_req: Request, { params }: Ctx) {
   if (!messages.length) return Response.json({ error: "Conversa vazia." }, { status: 400 });
 
   const transcript = messages
-    .map((m) => `${m.role === "user" ? "Colaborador" : "Copiloto"}: ${m.content}`)
+    .map((m) => `${m.role === "user" ? "Colaborador" : "GaleAI"}: ${m.content}`)
     .join("\n\n")
     .slice(-12000);
 
@@ -21,7 +21,7 @@ export async function POST(_req: Request, { params }: Ctx) {
     const { text, model } = await generateGemini({
       operation: "summary",
       system:
-        "Você resume atendimentos de um copiloto corporativo. Responda em português do Brasil, em Markdown, com as seções: **Resumo** (2 a 4 frases), **Pontos principais** (lista curta) e **Próximos passos recomendados** (lista de ações práticas para o colaborador). Não invente informações que não estejam na conversa.",
+        "Você resume atendimentos do GaleAI, assistente corporativo. Responda em português do Brasil, em Markdown, com as seções: **Resumo** (2 a 4 frases), **Pontos principais** (lista curta) e **Próximos passos recomendados** (lista de ações práticas para o colaborador). Não invente informações que não estejam na conversa.",
       history: [{ role: "user", content: `Resuma a conversa abaixo:\n\n${transcript}` }],
       temperature: 0.2,
       maxOutputTokens: 1024,

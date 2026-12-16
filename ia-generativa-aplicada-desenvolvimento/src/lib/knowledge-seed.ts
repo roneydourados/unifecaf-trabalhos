@@ -151,7 +151,7 @@ Se o problema persistir, abra um chamado no portal **NovaDesk** (categoria "Aces
 - A TI nunca solicita sua senha por e-mail, telefone ou Teams.
 
 ## Uso de ferramentas de IA
-- É permitido usar apenas ferramentas de IA homologadas (Copiloto NovaTech e Microsoft Copilot corporativo).
+- É permitido usar apenas ferramentas de IA homologadas (GaleAI e Microsoft Copilot corporativo).
 - É **proibido** inserir dados de clientes, dados pessoais, código-fonte proprietário ou informações confidenciais em ferramentas de IA públicas não homologadas.
 
 ## Incidentes

@@ -38,7 +38,7 @@ export function DashboardView() {
   return (
     <div className="h-full overflow-y-auto">
       <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
-        <h1 className="font-serif text-3xl tracking-tight">Painel de uso da IA</h1>
+        <h1 className="text-3xl font-extrabold tracking-tight">Painel de uso da IA</h1>
         <p className="mt-1.5 max-w-xl text-sm text-muted">
           Indicadores gravados no SQLite: perguntas, agentes acionados, feedback dos colaboradores e
           chamadas aos modelos Gemini (governança e observabilidade da IA).
@@ -62,7 +62,7 @@ export function DashboardView() {
             <div className="mt-6 grid gap-4 md:grid-cols-2">
               <section className="rounded-xl border border-line bg-surface p-5">
                 <h2 className="flex items-center gap-2 text-sm font-semibold">
-                  <Bot className="size-4 text-accent" /> Agentes especializados acionados
+                  <Bot className="size-4 text-accent-text" /> Agentes especializados acionados
                 </h2>
                 <ul className="mt-4 space-y-3">
                   {stats.byAgent.length === 0 && <li className="text-sm text-subtle">Nenhuma pergunta ainda.</li>}
@@ -82,7 +82,7 @@ export function DashboardView() {
 
               <section className="rounded-xl border border-line bg-surface p-5">
                 <h2 className="flex items-center gap-2 text-sm font-semibold">
-                  <Cpu className="size-4 text-accent" /> Chamadas aos modelos Gemini
+                  <Cpu className="size-4 text-accent-text" /> Chamadas aos modelos Gemini
                 </h2>
                 <p className="mt-1 text-xs text-subtle">
                   Ordem de fallback: {stats.modelChain.join(" → ")}
@@ -132,7 +132,7 @@ function Card({ icon: Icon, label, value }: { icon: typeof Activity; label: stri
   return (
     <div className="rounded-xl border border-line bg-surface px-4 py-3.5">
       <Icon className="size-4 text-subtle" />
-      <p className="mt-2 font-serif text-2xl">{value}</p>
+      <p className="mt-2 text-2xl font-bold tracking-tight">{value}</p>
       <p className="text-xs text-muted">{label}</p>
     </div>
   );

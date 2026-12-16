@@ -22,8 +22,10 @@ Boas práticas aplicadas no prompt: objetivo claro, restrições técnicas expl�
 | 6 | Qualidade | Rodou `tsc`, `eslint` e `next build`, corrigindo os erros apontados (ex.: regra `react-hooks/set-state-in-effect`, uso de `<Link>`). |
 | 7 | Depuração guiada por testes | Percebeu que o Gemini às vezes responde **HTTP 200 e só depois envia o erro de sobrecarga dentro do stream**, ou fica parado. Reescreveu o cliente para só confirmar um modelo após o primeiro trecho de texto, com timeout e segunda rodada de tentativas. Mediu latências reais e reordenou o fallback (flash-lite primeiro, por ser mais rápido). |
 | 8 | Ajuste de prompt | Após ver as respostas, ajustou o prompt de sistema ("não se apresente, vá direto à resposta") e passou a exibir apenas as fontes realmente citadas. |
-| 9 | Testes de ponta a ponta | Usou o Playwright com Chrome para conversar com o copiloto pela interface, gerar o resumo e capturar os prints (desktop, mobile e modo escuro). |
+| 9 | Testes de ponta a ponta | Usou o Playwright com Chrome para conversar com o GaleAI pela interface, gerar o resumo e capturar os prints (desktop, mobile e modo escuro). |
 | 10 | Documentação | Escreveu o README, este registro e a parte teórica do trabalho. |
+| 11 | Troca de modelo | A pedido do aluno, mediu a disponibilidade de 11 modelos Gemini (3 chamadas cada) e trocou o principal para o `gemini-3.1-flash-lite`, mais barato por token e que respondeu todas as chamadas em 1 a 3 s, enquanto o `gemini-4-hydrogen` seguia com erro de alta demanda. |
+| 12 | Nova identidade visual | Abriu o site galecode.com.br no navegador, extraiu a logo (SVG), as cores (`#00c86e`, azul-marinho, neutros) e as fontes (Inter e JetBrains Mono) e aplicou na aplicação, renomeada para **GaleAI**, com botão de tema claro/escuro. |
 
 ## 3. Gerenciamento de contexto
 
@@ -32,7 +34,7 @@ Boas práticas aplicadas no prompt: objetivo claro, restrições técnicas expl�
 
 ## 4. Exemplo de log real de chamadas (tabela `ai_usage`)
 
-Durante os testes, o painel registrou o fallback funcionando: o `gemini-4-hydrogen` falhou por alta demanda e a aplicação respondeu com `gemini-3.5-flash-lite` sem erro para o usuário (ver `docs/prints/05-painel.png`).
+Durante os testes, o painel registrou o fallback funcionando: o `gemini-4-hydrogen` (modelo inicial) falhou por alta demanda e a aplicação respondeu com outro modelo sem erro para o usuário. Por isso o modelo principal passou a ser o `gemini-3.1-flash-lite` (ver `docs/prints/05-painel.png`).
 
 ## 5. Revisão humana
 

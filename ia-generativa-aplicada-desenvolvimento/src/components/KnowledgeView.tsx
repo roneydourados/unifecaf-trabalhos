@@ -73,9 +73,9 @@ export function KnowledgeView() {
       <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="font-serif text-3xl tracking-tight">Base de conhecimento</h1>
+            <h1 className="text-3xl font-extrabold tracking-tight">Base de conhecimento</h1>
             <p className="mt-1.5 max-w-xl text-sm text-muted">
-              Documentos internos que o Copiloto consulta para responder. Cada documento é dividido em
+              Documentos internos que o GaleAI consulta para responder. Cada documento é dividido em
               trechos e transformado em embeddings (Gemini) para a busca semântica.
             </p>
           </div>
@@ -177,7 +177,7 @@ export function KnowledgeView() {
 function Stat({ label, value }: { label: string; value: number | string }) {
   return (
     <div className="rounded-xl border border-line bg-surface px-4 py-3">
-      <p className="font-serif text-2xl">{value}</p>
+      <p className="text-2xl font-bold tracking-tight">{value}</p>
       <p className="mt-0.5 text-xs text-muted">{label}</p>
     </div>
   );
@@ -221,8 +221,8 @@ function DocumentForm({ onClose, onSaved }: { onClose: () => void; onSaved: () =
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/30 sm:items-center sm:p-6" onClick={onClose}>
       <div onClick={(e) => e.stopPropagation()} className="max-h-[92dvh] w-full max-w-2xl animate-fade-up overflow-y-auto rounded-t-2xl border border-line bg-bg p-5 shadow-2xl sm:rounded-2xl sm:p-6">
         <div className="mb-4 flex items-center justify-between">
-          <h3 className="flex items-center gap-2 font-serif text-xl">
-            <Database className="size-5 text-accent" /> Novo documento
+          <h3 className="flex items-center gap-2 text-xl font-bold tracking-tight">
+            <Database className="size-5 text-accent-text" /> Novo documento
           </h3>
           <button onClick={onClose} className="rounded-lg p-1.5 text-muted hover:bg-hover" aria-label="Fechar">
             <X className="size-4" />
@@ -257,7 +257,7 @@ function DocumentForm({ onClose, onSaved }: { onClose: () => void; onSaved: () =
           <button
             onClick={save}
             disabled={saving || !title.trim() || !content.trim()}
-            className="rounded-lg bg-accent px-3.5 py-2 text-sm font-medium text-white hover:bg-accent-hover disabled:opacity-40"
+            className="rounded-lg bg-accent px-3.5 py-2 text-sm font-semibold text-[#04130b] hover:bg-accent-hover disabled:opacity-40"
           >
             {saving ? "Indexando…" : "Salvar e indexar"}
           </button>

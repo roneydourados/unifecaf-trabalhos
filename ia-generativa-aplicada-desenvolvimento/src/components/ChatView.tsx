@@ -50,7 +50,7 @@ const AGENTS: Record<string, Agent> = {
   TI: { id: "TI", name: "Especialista de TI", emoji: "💻" },
   Financeiro: { id: "Financeiro", name: "Especialista Financeiro", emoji: "💰" },
   Compliance: { id: "Compliance", name: "Especialista de Compliance", emoji: "⚖️" },
-  Geral: { id: "Geral", name: "Copiloto Geral", emoji: "✨" },
+  Geral: { id: "Geral", name: "GaleAI Geral", emoji: "✨" },
 };
 
 const SUGGESTIONS = [
@@ -248,14 +248,21 @@ export function ChatView() {
 
   if (empty) {
     return (
-      <div className="flex h-full flex-col items-center justify-center overflow-y-auto px-4 py-10">
-        <div className="w-full max-w-2xl animate-fade-up">
-          <div className="mb-8 flex items-center justify-center gap-3">
-            <LogoMark className="size-9 text-accent" />
-            <h1 className="font-serif text-3xl tracking-tight text-fg sm:text-[2.6rem]">
-              {hello}, Roney
-            </h1>
+      <div className="relative flex h-full flex-col items-center justify-center overflow-y-auto px-4 py-10">
+        <div className="hero-glow pointer-events-none absolute inset-0" />
+        <div className="relative w-full max-w-2xl animate-fade-up">
+          <div className="mb-5 flex justify-center">
+            <span className="flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-wider text-muted">
+              <LogoMark className="size-4" /> GaleAI · Assistente corporativo
+              <span className="size-1.5 rounded-full bg-cyan" />
+            </span>
           </div>
+          <h1 className="mb-2 text-center text-4xl font-extrabold tracking-tight text-fg sm:text-5xl">
+            {hello}, <span className="text-accent">Roney</span>
+          </h1>
+          <p className="mb-8 text-center text-sm text-muted sm:text-base">
+            Pergunte sobre políticas, benefícios, TI e processos da empresa.
+          </p>
           <Composer value={input} onChange={setInput} onSubmit={() => send(input)} busy={busy} autoFocus />
           <div className="mt-4 flex flex-wrap justify-center gap-2">
             {SUGGESTIONS.map(({ icon: Icon, label, prompt }) => (
@@ -263,9 +270,9 @@ export function ChatView() {
                 key={label}
                 onClick={() => send(prompt)}
                 title={prompt}
-                className="flex items-center gap-1.5 rounded-lg border border-line bg-bg px-3 py-1.5 text-sm text-muted transition-colors hover:border-subtle/50 hover:bg-hover hover:text-fg"
+                className="flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-1.5 text-sm text-muted transition-colors hover:border-accent/50 hover:text-fg"
               >
-                <Icon className="size-3.5" />
+                <Icon className="size-3.5 text-accent-text" />
                 {label}
               </button>
             ))}
@@ -292,7 +299,7 @@ export function ChatView() {
           disabled={busy || !activeId}
           className="flex shrink-0 items-center gap-1.5 rounded-lg border border-line px-2.5 py-1.5 text-xs font-medium text-muted transition-colors hover:bg-hover hover:text-fg disabled:opacity-40"
         >
-          <Sparkles className="size-3.5 text-accent" />
+          <Sparkles className="size-3.5 text-accent-text" />
           <span className="hidden sm:inline">{summary.text ? "Ver resumo" : "Resumir conversa"}</span>
           <span className="sm:hidden">Resumo</span>
         </button>
@@ -333,10 +340,10 @@ export function ChatView() {
           onSubmit={() => send(input)}
           onStop={() => abortRef.current?.abort()}
           busy={busy}
-          placeholder="Responder ao Copiloto…"
+          placeholder="Responder ao GaleAI…"
         />
         <p className="mt-2 text-center text-[11px] text-subtle">
-          O Copiloto pode cometer erros. Confirme informações importantes com a área responsável.
+          O GaleAI pode cometer erros. Confirme informações importantes com a área responsável.
         </p>
       </div>
 
@@ -381,11 +388,11 @@ function AssistantMessage({
   return (
     <div className="group flex gap-3 animate-fade-up sm:gap-4">
       <div className="mt-0.5 shrink-0">
-        <LogoMark className={`size-6 text-accent ${m.streaming ? "animate-pulse" : ""}`} />
+        <LogoMark className={`size-7 ${m.streaming ? "animate-pulse" : ""}`} />
       </div>
       <div className="min-w-0 flex-1">
         {m.agent && (
-          <div className="mb-1.5 inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">
+          <div className="mb-1.5 inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent-text">
             <span>{m.agent.emoji}</span>
             {m.agent.name}
           </div>
@@ -418,9 +425,9 @@ function AssistantMessage({
                 key={s.documentId}
                 href={`/conhecimento#doc-${s.documentId}`}
                 title={`${s.source ?? ""} · relevância ${(s.score * 100).toFixed(0)}%`}
-                className="flex max-w-full items-center gap-1.5 rounded-lg border border-line bg-surface px-2 py-1 text-xs text-muted transition-colors hover:border-subtle/50 hover:text-fg"
+                className="flex max-w-full items-center gap-1.5 rounded-lg border border-line bg-surface px-2 py-1 text-xs text-muted transition-colors hover:border-accent/50 hover:text-fg"
               >
-                <span className="flex h-4 min-w-4 shrink-0 items-center justify-center rounded bg-hover px-1 text-[10px] font-semibold">
+                <span className="flex h-4 min-w-4 shrink-0 items-center justify-center rounded bg-accent-soft px-1 font-mono text-[10px] font-semibold text-accent-text">
                   {s.refs.join(",")}
                 </span>
                 <span className="truncate">{s.title}</span>
@@ -489,7 +496,7 @@ function IconButton({
       onClick={onClick}
       title={label}
       aria-label={label}
-      className={`rounded-md p-1.5 transition-colors hover:bg-hover hover:text-fg ${active ? "text-accent" : ""}`}
+      className={`rounded-md p-1.5 transition-colors hover:bg-hover hover:text-fg ${active ? "text-accent-text" : ""}`}
     >
       {children}
     </button>
@@ -516,8 +523,8 @@ function SummaryModal({
         className="max-h-[85dvh] w-full max-w-xl animate-fade-up overflow-y-auto rounded-t-2xl border border-line bg-bg p-5 shadow-2xl sm:rounded-2xl sm:p-6"
       >
         <div className="mb-4 flex items-center justify-between">
-          <h3 className="flex items-center gap-2 font-serif text-xl">
-            <Sparkles className="size-5 text-accent" /> Resumo e recomendações
+          <h3 className="flex items-center gap-2 text-xl font-bold tracking-tight">
+            <Sparkles className="size-5 text-accent-text" /> Resumo e recomendações
           </h3>
           <button onClick={onClose} className="rounded-lg p-1.5 text-muted hover:bg-hover" aria-label="Fechar">
             <X className="size-4" />

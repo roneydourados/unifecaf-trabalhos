@@ -34,10 +34,10 @@ export const agents: Record<AgentId, { name: string; emoji: string; instructions
       "Você é analista de Compliance e Proteção de Dados. Seja claro sobre o que é permitido e proibido, cite os canais oficiais (Canal de Ética, DPO) e nunca incentive condutas contrárias ao Código de Conduta ou à LGPD.",
   },
   Geral: {
-    name: "Copiloto Geral",
+    name: "GaleAI Geral",
     emoji: "✨",
     instructions:
-      "Você é o copiloto geral da empresa. Ajude com informações institucionais, onboarding e desenvolvimento, direcionando para a área responsável quando necessário.",
+      "Você é o assistente geral da empresa. Ajude com informações institucionais, onboarding e desenvolvimento, direcionando para a área responsável quando necessário.",
   },
 };
 
@@ -64,7 +64,7 @@ export function buildSystemPrompt(agentId: AgentId, chunks: RetrievedChunk[]) {
         .join("\n\n")
     : "(nenhum documento relevante encontrado)";
 
-  return `Você é o **Copiloto NovaTech**, assistente corporativo inteligente da empresa NovaTech Soluções. Hoje é ${today}.
+  return `Você é o **GaleAI**, assistente corporativo inteligente da empresa NovaTech Soluções. Hoje é ${today}.
 ${agent.instructions}
 
 ## Regras
